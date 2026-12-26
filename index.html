@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#16a34a">
-  <title>Bobimixyn 動態劑量計算器 v260618C</title>
-  <!-- Bobimixyn v260618C: expanded tablet/desktop layout while preserving the mobile experience -->
+  <title>Bobimixyn 成人 IV 劑量計算器 · 2026-12-26</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
   <style>
     :root {
       --green: #16a34a;
@@ -16,7 +16,7 @@
       --blue-dark: #1e40af;
       --ink: #172033;
       --text: #374151;
-      --muted: #64748b;
+      --muted: #516376;
       --subtle: #94a3b8;
       --line: #e3e9e6;
       --surface: #ffffff;
@@ -38,7 +38,7 @@
 
     body {
       margin: 0;
-      min-width: 320px;
+      min-width: min(320px, 100%);
       color: var(--ink);
       background: var(--page);
       -webkit-font-smoothing: antialiased;
@@ -169,12 +169,12 @@
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
-      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+      transition: box-shadow 140ms ease;
     }
 
     .gender-button[aria-pressed="true"] {
       color: #fff;
-      background: var(--green);
+      background: #15803d;
       box-shadow: 0 3px 9px rgba(22, 163, 74, 0.22);
     }
 
@@ -206,7 +206,7 @@
 
     .range-value {
       flex: 0 0 auto;
-      color: var(--green);
+      color: var(--green-dark);
       font-family: var(--numeric-font);
       font-size: 27px;
       line-height: 1;
@@ -218,6 +218,28 @@
       color: var(--muted);
       font-size: 13px;
       font-weight: 650;
+    }
+
+    .weight-entry {
+      width: 4.25em;
+      min-height: 44px;
+      padding: 4px 8px;
+      border: 1px solid #88ad98;
+      border-radius: 8px;
+      background: #fbfdfc;
+      color: inherit;
+      font-size: 0.88em;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .weight-entry:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+    .weight-entry[aria-invalid="true"] { border-color: var(--danger); color: var(--danger); }
+    .weight-feedback { margin: 5px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+    .weight-feedback.error { color: var(--danger); font-weight: 700; }
+    .safety a { color: var(--blue-dark); }
+    @media (max-width: 360px) {
+      .range-heading { gap: 6px; }
+      .weight-entry { font-size: 21px; }
     }
 
     .range-control {
@@ -294,7 +316,7 @@
       display: flex;
       justify-content: space-between;
       margin-top: -4px;
-      color: #7c8a96;
+      color: var(--muted);
       font-family: var(--numeric-font);
       font-size: 12px;
       line-height: 1.3;
@@ -390,7 +412,7 @@
 
     .dose-regimen {
       margin: 2px 0 0;
-      color: var(--accent);
+      color: var(--accent-dark);
       font-size: 12.5px;
       line-height: 1.5;
       font-weight: 600;
@@ -463,6 +485,7 @@
     .alert-box.is-visible { display: block; }
 
     .logic-notes {
+      margin-top: 14px;
       padding-top: 13px;
       border-top: 1px solid #edf1ef;
       color: var(--muted);
@@ -472,6 +495,61 @@
 
     .logic-notes p { margin: 0; }
     .logic-notes p + p { margin-top: 4px; }
+    .maint-table {
+      width: 100%;
+      border-spacing: 0;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .maint-table th, .maint-table td { padding: 9px 10px; }
+    .maint-table th:first-child { text-align: left; }
+    .maint-table thead th {
+      padding-block: 0 5px;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 650;
+    }
+    .maint-table tbody th { font-size: 14px; }
+    .maint-table tbody th span {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .maint-table tbody td {
+      font: 650 17px/1.3 var(--numeric-font);
+      white-space: nowrap;
+    }
+    .maint-table .per-dose { font-size: 22px; font-weight: 750; }
+    .maint-main { color: var(--blue-dark); background: #eff5ff; }
+    .maint-main .per-dose { font-size: 28px; }
+    .maint-table tbody th { border-radius: 8px 0 0 8px; }
+    .maint-table td:last-child { border-radius: 0 8px 8px 0; }
+    .maint-alternative { color: var(--text); }
+    .comparison {
+      padding: 8px 10px;
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.6;
+      background: #f5f7f8;
+      border-radius: 8px;
+    }
+    .comparison.is-highlighted {
+      color: var(--warning);
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+    }
+    .comparison strong { font-variant-numeric: tabular-nums; }
+    .comparison span:not([hidden]) { display: block; text-wrap: pretty; }
+    .daily-check strong { display: block; }
+    #maint-limit { margin-top: 4px; }
+    @media (max-width: 540px) {
+      .maint-table th, .maint-table td { padding-inline: 5px; }
+      .maint-table tbody th span { display: block; margin-left: 0; }
+      .maint-table .maint-main .per-dose { font-size: 23px; }
+      .maint-table .per-dose { font-size: 19px; }
+      .maint-table tbody td { font-size: 15px; }
+    }
 
     .disclaimer {
       padding: 16px 26px 17px;
@@ -607,26 +685,92 @@
       .controls, .results { padding: 22px; }
     }
 
+    .review-banner,
+    .safety {
+      padding: 14px 26px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .review-banner {
+      color: #86251b;
+      background: #fff4ee;
+      border-block: 1px solid #f3d6c7;
+    }
+
+    .review-banner > strong,
+    .conversion span,
+    .daily-check span:not([hidden]) { display: block; }
+    #first-day { font-variant-numeric: tabular-nums; }
+    .dose-regimen, .dose-detail, .logic-notes { font-size: 14px; }
+    .dose-detail { color: var(--text); }
+    .dose-caution {
+      margin: 6px 0 0;
+      color: var(--warning);
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+    .daily-check, .conversion {
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+    .daily-check {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #f1f6ff;
+      color: #1e3a70;
+      border-radius: 8px;
+    }
+    .alert-box { margin-top: 10px; white-space: pre-line; }
+    .alert-box.is-critical { color: #86251b; border-color: #c23e21; background: #fff4ee; }
+    .conversion { color: var(--text); }
+    .safety {
+      border-top: 1px solid var(--line);
+      background: #fbfdfc;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+    .safety h2 { margin: 0; font-size: 16px; color: var(--ink); }
+    .safety p { margin: 5px 0; }
+    .safety details { margin-top: 12px; }
+    .safety summary { color: var(--green-dark); font-weight: 700; cursor: pointer; }
+    .safety details p { margin-top: 10px; }
+    .dose-detail, .daily-check, #first-day, .alert-box { text-wrap: pretty; }
+    .dose-values { align-items: start; }
+    .metric-label { margin-bottom: 6px; }
+    .dose-metric:not(:first-child) .metric-value { line-height: 1.65; }
+    @media (min-width: 961px) {
+      .safety, .review-banner { padding-inline: 32px; }
+      .safety { padding-block: 20px; }
+    }
+
     @media (max-width: 480px) {
-      .app-header { padding: 17px 18px; }
+      .app-header { padding: 16px 18px; flex-wrap: wrap; gap: 8px; }
       .brand { gap: 10px; }
       .brand-icon { width: 36px; height: 36px; }
       .subtitle { font-size: 12.5px; }
-      .version-badge { padding: 4px 9px; font-size: 12px; }
-      .controls, .results { padding: 20px 18px; }
-      .dose-values { grid-template-columns: 1.25fr 1fr; row-gap: 12px; }
-      .dose-metric:nth-child(3) { grid-column: 2; }
-      .dose-metric:nth-child(2), .dose-metric:nth-child(3) { text-align: right; }
+      .version-badge { padding: 3px 8px; font-size: 12px; }
+      .controls, .results { padding: 18px; }
+      .safety, .review-banner { padding: 12px 18px; font-size: 13.5px; }
+      .dose-values { grid-template-columns: 1.18fr 1.1fr 0.9fr; gap: 4px; }
+      .dose-metric:first-child .metric-value { font-size: 24px; }
+      .metric-value { font-size: 15px; }
       .disclaimer { padding: 15px 18px 17px; }
     }
 
     @media (max-width: 360px) {
-      .app-header { align-items: flex-start; }
-      .version-badge { margin-top: 2px; }
-      .dose-values { grid-template-columns: 1fr 1fr; }
-      .dose-metric:first-child { grid-column: 1 / -1; }
-      .dose-metric:first-child .metric-value { font-size: 28px; }
-      .dose-metric:nth-child(2) { text-align: left; }
+      .controls, .results { padding-inline: 14px; }
+      .dose-regimen, .dose-caution { text-wrap: balance; }
+      .maint-table th, .maint-table td { padding-inline: 3px; }
+      .maint-table .maint-main .per-dose { font-size: 19px; }
+      .maint-table .per-dose { font-size: 16px; }
+      .maint-table tbody td, .maint-table tbody th { font-size: 13px; }
+      .maint-table thead th, .maint-table .metric-unit { font-size: 11.5px; }
+      .dose-metric:first-child .metric-value { font-size: 20px; }
+      .metric-value, .weight-number { font-size: 14px; }
+      .dose-metric:not(:first-child) .metric-value { line-height: 1.45; }
+      .metric-unit { font-size: 12px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -646,15 +790,20 @@
           </div>
           <div>
             <h1 id="app-title">Bobimixyn 劑量計算器</h1>
-            <p class="subtitle">Polymyxin B Sulfate · 動態劑量</p>
+            <p class="subtitle">Polymyxin B sulfate · 成人靜脈給藥（IV）</p>
           </div>
         </div>
-        <span class="version-badge" aria-label="版本 v260618C">v260618C</span>
+        <span class="version-badge">2026-12-26</span>
       </header>
 
+      <aside class="review-banner" aria-label="首日劑量核對">
+        <strong>劑量僅供參考。<span id="first-day" role="status"></span></strong>
+        <strong>建議第一劑維持量的給藥時間依臨床情況個別評估。</strong>
+      </aside>
+
       <div class="workspace">
-        <section class="controls" aria-label="病人參數">
-          <span class="section-label">生理性別 <span>（用於 IBW / ABW）</span></span>
+        <section class="controls" aria-label="試算參數">
+          <span class="section-label">生理性別 <span>（用於 IBW / AdjBW）</span></span>
           <div class="gender-switch" role="group" aria-label="生理性別">
             <button type="button" id="btn-male" class="gender-button" aria-pressed="true">男性</button>
             <button type="button" id="btn-female" class="gender-button" aria-pressed="false">女性</button>
@@ -673,103 +822,143 @@
 
           <div class="range-field">
             <div class="range-heading">
-              <label for="weight-slider">實際體重 TBW</label>
-              <output class="range-value" for="weight-slider" aria-live="polite"><span id="weight-val">60</span><span class="unit"> kg</span></output>
+              <label for="weight-input">實測體重 TBW</label>
+              <span class="range-value">
+                <input class="weight-entry" id="weight-input" type="text" inputmode="decimal" value="60" autocomplete="off" spellcheck="false" aria-describedby="weight-feedback" aria-label="實測體重，公斤">
+                <span class="unit">kg</span>
+              </span>
             </div>
             <div class="range-control">
-              <input type="range" id="weight-slider" min="30" max="120" value="60" step="1" aria-label="實際體重，公斤">
+              <input type="range" id="weight-slider" min="30" max="120" value="60" step="0.1" autocomplete="off" aria-label="實測體重滑桿，公斤">
             </div>
             <div class="range-scale" aria-hidden="true"><span>30 kg</span><span>120 kg</span></div>
+            <p class="weight-feedback" id="weight-feedback" role="status">可直接輸入或拖曳滑桿，最多一位小數。</p>
           </div>
 
           <div class="weight-summary" aria-label="體重參數">
             <div class="weight-grid">
               <div class="weight-cell">
                 <div class="weight-name">TBW</div>
-                <div class="weight-number" id="disp-tbw">60 kg</div>
+                <div class="weight-number" id="disp-tbw"><span id="weight-val">—</span> kg</div>
               </div>
               <div class="weight-cell">
                 <div class="weight-name">IBW</div>
-                <div class="weight-number" id="disp-ibw">66.0 kg</div>
+                <div class="weight-number" id="disp-ibw">—</div>
               </div>
               <div class="weight-cell">
-                <div class="weight-name">ABW</div>
-                <div class="weight-number" id="disp-abw">63.6 kg</div>
+                <div class="weight-name">AdjBW</div>
+                <div class="weight-number" id="disp-abw">—</div>
               </div>
             </div>
-            <div class="formula-note">IBW：Devine formula<br>ABW = IBW + 0.4 × (TBW − IBW)</div>
+            <div class="formula-note">理想體重 IBW 依 Devine 公式估算<br>調整體重 AdjBW = IBW + 0.4 × (TBW − IBW)</div>
           </div>
-          <p id="dose-weight-note" class="dose-weight-note">Maintenance 使用 TBW <strong>60 kg</strong>（BMI 20.8 &lt; 30）</p>
+          <p id="dose-weight-note" class="dose-weight-note"></p>
+          <div class="logic-notes">
+            <p><strong>如何比較維持量</strong></p>
+            <p>以實測體重（TBW）為主。另列調整體重（AdjBW）供比較，相關研究主要來自肥胖成人。</p>
+            <p>兩種試算各自套用每次 100 mg 上限與取整規則。仿單每日劑量範圍一律依 TBW 換算。</p>
+          </div>
         </section>
 
         <section class="results" aria-label="劑量結果" aria-live="polite">
           <article class="dose-card loading">
             <div class="dose-heading">
               <div>
-                <h2 class="dose-title">起始 Loading</h2>
-                <p class="dose-regimen">2.5 mg/kg · 以 TBW 計算 · 輸注 &gt; 2 hr</p>
+                <h2 class="dose-title">負荷劑量 Loading</h2>
+                <p class="dose-regimen">IV 單次 · 2.0 mg/kg × TBW · 最高 200 mg</p>
               </div>
             </div>
             <div class="dose-values">
               <div class="dose-metric">
-                <span class="metric-label">建議給藥</span>
-                <span class="metric-value"><span id="load-vial">3.0</span><span class="metric-unit">vial</span></span>
-              </div>
-              <div class="dose-metric">
-                <span class="metric-label">劑量</span>
-                <span class="metric-value" id="load-mg">150 mg</span>
+                <span class="metric-label">每次劑量</span>
+                <span class="metric-value" id="load-mg">—</span>
               </div>
               <div class="dose-metric">
                 <span class="metric-label">單位</span>
-                <span class="metric-value" id="load-ku">1,500 KU</span>
+                <span class="metric-value" id="load-ku">—</span>
+              </div>
+              <div class="dose-metric">
+                <span class="metric-label">相當於</span>
+                <span class="metric-value"><span id="load-vial">—</span><span class="metric-unit">vial</span></span>
               </div>
             </div>
-            <p class="dose-detail" id="load-detail">計算值 150.0 mg → 建議給藥量 150 mg（四捨五入至 5 mg / 50 KU / 0.1 vial）</p>
+            <p class="dose-detail" id="load-detail"></p>
+            <p class="dose-caution" id="load-warning" hidden></p>
           </article>
 
           <article class="dose-card maintenance">
             <div class="dose-heading">
               <div>
-                <h2 class="dose-title">維持 Maintenance</h2>
-                <p class="dose-regimen">1.5 mg/kg q12h · 輸注 &gt; 1 hr · 首劑於 Loading 後 12 hr</p>
+                <h2 class="dose-title">維持劑量 Maintenance</h2>
+                <p class="dose-regimen">IV 目標 1.25 mg/kg q12h · 每次最高 100 mg</p>
               </div>
             </div>
-            <div class="dose-values">
-              <div class="dose-metric">
-                <span class="metric-label">建議給藥</span>
-                <span class="metric-value"><span id="maint-vial">1.8</span><span class="metric-unit">vial</span></span>
-              </div>
-              <div class="dose-metric">
-                <span class="metric-label">劑量</span>
-                <span class="metric-value" id="maint-mg">90 mg</span>
-              </div>
-              <div class="dose-metric">
-                <span class="metric-label">單位</span>
-                <span class="metric-value" id="maint-ku">900 KU</span>
-              </div>
+            <table class="maint-table" aria-label="維持量每 12 小時一次，兩種估算請勿合併">
+              <thead>
+                <tr><th scope="col">計算體重</th><th scope="col">每次劑量</th><th scope="col">單位</th><th scope="col">相當於</th></tr>
+              </thead>
+              <tbody>
+                <tr class="maint-main">
+                  <th scope="row">TBW <span>主試算</span></th>
+                  <td class="per-dose" id="maint-mg">—</td>
+                  <td id="maint-ku">—</td>
+                  <td><span id="maint-vial">—</span><span class="metric-unit">vial</span></td>
+                </tr>
+                <tr class="maint-alternative">
+                  <th scope="row">AdjBW <span>供比較</span></th>
+                  <td class="per-dose" id="adj-mg">—</td>
+                  <td id="adj-ku">—</td>
+                  <td><span id="adj-vial">—</span><span class="metric-unit">vial</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <div id="comparison" class="comparison" hidden>
+              <strong id="maint-comparison"></strong>
+              <span id="clinical-review" hidden>請由臨床醫師依感染部位、MIC、腎毒性風險及可取得的 TDM 結果決定實際劑量。</span>
             </div>
-            <p class="dose-detail" id="maint-detail">計算值 90.0 mg → 建議給藥量 90 mg q12h（四捨五入至 5 mg / 50 KU / 0.1 vial）</p>
+            <p class="dose-detail" id="maint-detail"></p>
+            <div class="daily-check">
+              <strong id="maint-daily"></strong>
+              <span id="adj-daily" hidden></span>
+              <span id="maint-limit"></span>
+            </div>
+            <div id="alert-box" class="alert-box" role="status"></div>
           </article>
 
-          <div id="alert-box" class="alert-box" role="status"></div>
-
-          <div class="logic-notes">
-            <p>・Loading：一律使用 <strong>TBW</strong>；Maintenance：BMI &lt; 30 使用 <strong>TBW</strong>，BMI ≥ 30 使用 <strong>ABW</strong>。</p>
-            <p>・主顯示為實務建議給藥量，四捨五入至 5 mg = 50 KU = 0.1 vial。</p>
-            <p>・Maintenance 上限為 125 mg（2.5 vial）q12h，先四捨五入再套用上限。</p>
-            <p>・肝腎不全、ECMO、CRRT 等無須調整。每支 = 50 mg = 500 KU。</p>
+          <div class="conversion">
+            <strong>1 vial = 50 mg = 500 KU = 500,000 units</strong>
+            <span>劑量以 5 mg（50 KU，0.1 vial）為單位取整。瓶數是換算值，不是領藥瓶數。</span>
           </div>
         </section>
       </div>
 
+      <section class="safety" aria-label="覆核與資料來源">
+        <h2>臨床覆核</h2>
+        <p>本工具僅供成人嚴重感染的 IV 劑量試算。<strong>負荷量 200 mg、維持量 100 mg/次為本工具設定的上限，尚未經臨床驗證。</strong>肺炎、MIC 偏高、極端體重或達上限時，請個別評估藥物暴露量，能做 TDM 時優先監測。</p>
+        <p>依<a href="https://eng.tty.com.tw/rwd1181/store/F3/Bobimixyn.pdf" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">台灣仿單 §2–6</a>，本品不適合治療泌尿道感染。重症肌無力或曾對多黏菌素類嚴重過敏者禁用。仿單所列靜脈輸注時間為 60–90 分鐘。請核對併用藥物及神經毒性風險。</p>
+        <p>用藥前檢測腎功能，治療中頻繁監測。腎功能不全時，仿單 §3.3 列出與一般成人相同的每日範圍，警語及 §6.7 提醒調整劑量。2019 國際共識 R17 建議不因腎功能不全調整維持量。請個別評估。</p>
+        <details>
+          <summary>計算方式與文獻依據</summary>
+          <p><strong>台灣仿單</strong>　寶比黴素凍晶注射劑（衛部藥製字第 061557 號），每日靜脈劑量 15,000–25,000 units/kg（1.5–2.5 mg/kg），每 12 小時一次。工具以 TBW 換算每日範圍，分別核對每日兩劑維持量及首 24 小時總量。台灣仿單未列負荷劑量。首 24 小時試算總量包含負荷量及一劑維持量，假設兩劑間隔 12 小時。實際總量依給藥時間而定。</p>
+          <p><strong>計算體重</strong>　BMI = TBW（kg）÷ 身高（m）²。IBW 採 Devine 公式近似值，男性以 50 kg、女性以 45.5 kg 為基準，加上 0.91 ×（身高 cm − 152.4）。AdjBW = IBW + 0.4 ×（TBW − IBW），計算時使用完整 TBW。</p>
+          <p><strong>劑量與取整</strong>　負荷量以 TBW × 2.0 mg/kg 計算，最高 200 mg，四捨五入至 5 mg 的倍數。維持量以 1.25 mg/kg q12h 分別依 TBW 與 AdjBW 試算，計算前不對體重取整。每次不得超過 100 mg 或仿單每日上限的一半，取兩者較低者。在此範圍內選最接近目標的 5 mg 倍數，等距時取較高值。</p>
+          <p><strong>試算差距</strong>　以 TBW 為主，AdjBW 供比較，兩者不可相加。BMI 僅供參考。比較套用上限與取整後的每次劑量，相差至少 15 mg（3 個取整單位）時加強提示。此門檻僅用於畫面提示，沒有經臨床驗證，也不會自動調整劑量。</p>
+          <p><strong>國際共識</strong>　<a href="https://doi.org/10.1002/phar.2209" target="_blank" rel="noopener noreferrer">Tsuji 等，Pharmacotherapy 2019，R15–R19</a> 建議依 TBW 給予負荷量 2.0–2.5 mg/kg，嚴重感染維持量 1.25–1.5 mg/kg q12h。共識指出，PK 資料不支持因高體重設定固定 mg 上限，單次超過 200 mg 的經驗有限。兩項劑量上限、首日試算的給藥間隔與取整規則由本工具另訂。</p>
+          <p><strong>肥胖病人</strong>　<a href="https://doi.org/10.3389/fphar.2021.754844" target="_blank" rel="noopener noreferrer">Wang 等，Front Pharmacol 2021</a> 以 26 位肥胖病人的資料模擬，在 MIC ≤ 0.5 mg/L 時支持考慮採用 AdjBW 且每日劑量低於 250 mg。BMI ≥ 30 是收案條件，研究未驗證應在此處切換計算體重。<a href="https://doi.org/10.1002/phar.2769" target="_blank" rel="noopener noreferrer">Meng 等，Pharmacotherapy 2023，表 2</a> 建議肥胖成人可考慮使用 AdjBW，每日上限可考慮 200–249 mg，但尚未經臨床驗證。本工具的每日維持量上限採 200 mg。</p>
+          <p><strong>臨床腎毒性</strong>　<a href="https://doi.org/10.1093/jac/dkag322" target="_blank" rel="noopener noreferrer">Pan 等，J Antimicrob Chemother 2026</a> 的台大單中心回溯研究以 TBW 分析維持量，在約 2.74 mg/kg/day 觀察到腎毒性風險增加。此探索性切點尚待驗證。研究未比較負荷量策略，也未證實較低劑量等效。</p>
+          <p><strong>藥物暴露量</strong>　<a href="https://doi.org/10.1016/j.cmi.2026.05.036" target="_blank" rel="noopener noreferrer">Matcha 等，Clin Microbiol Infect 2026</a> 整合 315 人的 PK 資料，模擬結果支持非肺部感染可考慮較低的固定劑量。此結果不宜直接套用於肺炎。若可進行治療藥物監測（TDM），全身性感染可參考穩定期 AUC<sub>ss,24h</sub> 50–100 mg·h/L（<a href="https://doi.org/10.1631/jzus.B2200466" target="_blank" rel="noopener noreferrer">2023 年 polymyxin B TDM 共識，建議 1</a>）。</p>
+          <p>計算可離線使用。點選文獻連結時才需連網。</p>
+        </details>
+      </section>
+
       <footer class="disclaimer">
-        <p class="disclaimer-title">⚠️ 免責聲明 / Disclaimer</p>
+        <p class="disclaimer-title">免責聲明 / Disclaimer</p>
         <p>本工具僅供醫療專業人員參考使用，計算結果不得取代臨床判斷、正式醫囑或藥師核對。實際給藥劑量應由具執照之醫師或藥師依個別病人狀況決定，本工具作者及開發者對因使用本工具所致之任何醫療決策後果不承擔任何法律責任。</p>
         <p>This tool is intended for use by qualified healthcare professionals as a reference only. Results do not substitute for clinical judgment, formal prescribing decisions, or pharmacist verification. Actual dosing must be determined by a licensed physician or pharmacist based on individual patient circumstances. The authors and developers accept no liability for any clinical outcomes resulting from the use of this tool.</p>
-        <p class="footer-version"><strong>版本：</strong>v260618C</p>
+        <p class="footer-version">2026-12-26 · 單檔離線運作</p>
       </footer>
 
-      <noscript><div class="noscript">此計算器需要啟用 JavaScript 才能更新劑量。</div></noscript>
+      <noscript><div class="noscript">請啟用 JavaScript 才能試算劑量。</div></noscript>
     </section>
   </main>
 
@@ -777,11 +966,20 @@
     (() => {
       'use strict';
 
-      const APP_VERSION = 'v260618C';
+      const APP_VERSION = 'v261226C';
+      const LOAD_MG_PER_KG = 2.0;
+      const MAINT_MG_PER_KG = 1.25;
+      const DAILY_MAINT_DOSES = 2;
+      const LABEL_MIN_UNITS_KG_DAY = 15000;
+      const LABEL_MAX_UNITS_KG_DAY = 25000;
       const MG_PER_VIAL = 50;
       const KU_PER_MG = 10;
+      const UNITS_PER_MG = 1000 * KU_PER_MG;
       const PRACTICAL_DOSE_STEP_MG = 5;
-      const MAX_MAINT_MG = 125;
+      const MAX_LOAD_MG = 200;
+      const MAX_MAINT_MG = 100;
+      // A display cue only. Never use this difference to choose the dose or the dosing weight.
+      const HIGHLIGHT_GAP_MG = 3 * PRACTICAL_DOSE_STEP_MG;
 
       const elements = {
         maleButton: document.getElementById('btn-male'),
@@ -790,11 +988,23 @@
         weightSlider: document.getElementById('weight-slider'),
         heightValue: document.getElementById('height-val'),
         weightValue: document.getElementById('weight-val'),
-        tbw: document.getElementById('disp-tbw'),
+        weightInput: document.getElementById('weight-input'),
+        weightFeedback: document.getElementById('weight-feedback'),
         ibw: document.getElementById('disp-ibw'),
         abw: document.getElementById('disp-abw'),
         doseWeightNote: document.getElementById('dose-weight-note'),
+        comparison: document.getElementById('comparison'),
+        maintComparison: document.getElementById('maint-comparison'),
+        clinicalReview: document.getElementById('clinical-review'),
+        adjMg: document.getElementById('adj-mg'),
+        adjKu: document.getElementById('adj-ku'),
+        adjVial: document.getElementById('adj-vial'),
+        adjDaily: document.getElementById('adj-daily'),
         alertBox: document.getElementById('alert-box'),
+        firstDay: document.getElementById('first-day'),
+        loadWarning: document.getElementById('load-warning'),
+        maintDaily: document.getElementById('maint-daily'),
+        maintLimit: document.getElementById('maint-limit'),
         loadVial: document.getElementById('load-vial'),
         loadMg: document.getElementById('load-mg'),
         loadKu: document.getElementById('load-ku'),
@@ -806,9 +1016,36 @@
       };
 
       let currentGender = 'male';
+      const weightHint = elements.weightFeedback.textContent;
+      const weightError = '請輸入 30–120 kg 的實測體重，最多一位小數，例如 60.4。';
+
+      // Parse tenths directly. Never round, clamp, or truncate a typed value to fit the slider.
+      function readWeightTenths() {
+        const typed = elements.weightInput.value.trim()
+          .replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+          .replace(/．/g, '.');
+        const parts = /^(\d{2,3})(?:\.(\d))?$/.exec(typed);
+        if (!parts) return null;
+        const tenths = Number(parts[1]) * 10 + Number(parts[2] || 0);
+        return tenths >= 300 && tenths <= 1200 ? tenths : null;
+      }
+
+      function syncWeight(event) {
+        if (event.target === elements.weightSlider) {
+          elements.weightInput.value = elements.weightSlider.value;
+        } else {
+          const tenths = readWeightTenths();
+          if (tenths !== null) elements.weightSlider.value = String(tenths / 10);
+        }
+        updateCalculations();
+      }
 
       function roundToPracticalDose(mg) {
         return Math.round(mg / PRACTICAL_DOSE_STEP_MG) * PRACTICAL_DOSE_STEP_MG;
+      }
+
+      function decimal(value) {
+        return String(Number(value.toFixed(4)));
       }
 
       function formatWholeNumber(value) {
@@ -832,83 +1069,165 @@
         updateCalculations();
       }
 
+      function firstDaySummary(tbwTotal, adjTotal, labelMax) {
+        const relation = total => total > labelMax ? '高於' : total === labelMax ? '等於' : '低於';
+        const notice = Math.max(tbwTotal, adjTotal) > labelMax ? '，請注意。' : '。';
+        const limit = `台灣仿單每日上限（${labelMax} mg）`;
+        if (tbwTotal === adjTotal) {
+          return `首 24 小時試算總量為 ${tbwTotal} mg，${relation(tbwTotal)}${limit}${notice}`;
+        }
+        if (relation(tbwTotal) === relation(adjTotal)) {
+          return `首 24 小時試算總量（負荷量均依 TBW）為 ${tbwTotal} mg（維持量依 TBW）或 ${adjTotal} mg（維持量依 AdjBW），均${relation(tbwTotal)}${limit}${notice}`;
+        }
+        return `首 24 小時試算總量（負荷量均依 TBW）與${limit}比較，維持量依 TBW 為 ${tbwTotal} mg（${relation(tbwTotal)}上限），依 AdjBW 為 ${adjTotal} mg（${relation(adjTotal)}上限）${notice}`;
+      }
+
+      function showDose(mg, mgField, kuField, vialField) {
+        mgField.textContent = `${mg} mg`;
+        kuField.textContent = `${formatWholeNumber(mg * KU_PER_MG)} KU`;
+        vialField.textContent = (mg / MG_PER_VIAL).toFixed(1);
+      }
+
       function updateCalculations() {
         const heightCm = Number(elements.heightSlider.value);
-        const weightKg = Number(elements.weightSlider.value);
+        const tenths = readWeightTenths();
+        const weightKg = tenths === null ? NaN : tenths / 10;
+        const badWeight = !Number.isFinite(weightKg) || Number(elements.weightSlider.value) !== weightKg;
+        elements.weightInput.setAttribute('aria-invalid', String(badWeight));
+        elements.weightFeedback.textContent = badWeight ? weightError : weightHint;
+        elements.weightFeedback.classList.toggle('error', badWeight);
+        updateRangeProgress(elements.heightSlider);
+        elements.heightValue.textContent = String(heightCm);
 
-        if (!Number.isFinite(heightCm) || !Number.isFinite(weightKg) || heightCm <= 0 || weightKg <= 0) {
-          elements.alertBox.textContent = '輸入值無效，請重新調整身高與體重。';
+        if (!Number.isInteger(heightCm) || heightCm < 140 || heightCm > 200 || badWeight) {
+          for (const field of [elements.weightValue, elements.ibw,
+            elements.abw, elements.doseWeightNote, elements.firstDay, elements.loadVial, elements.loadMg,
+            elements.loadKu, elements.loadDetail, elements.maintVial, elements.maintMg, elements.maintKu,
+            elements.adjMg, elements.adjKu, elements.adjVial, elements.maintDetail, elements.maintDaily,
+            elements.maintLimit]) field.textContent = '—';
+          elements.maintComparison.textContent = '';
+          elements.comparison.hidden = true;
+          elements.comparison.classList.remove('is-highlighted');
+          elements.clinicalReview.hidden = true;
+          elements.adjDaily.textContent = '';
+          elements.adjDaily.hidden = true;
+          elements.loadWarning.textContent = '';
+          elements.loadWarning.hidden = true;
+          elements.alertBox.textContent = badWeight ? weightError : '身高無效，請重新設定身高。';
           elements.alertBox.classList.add('is-visible');
+          elements.alertBox.classList.add('is-critical');
           return;
         }
 
-        updateRangeProgress(elements.heightSlider);
         updateRangeProgress(elements.weightSlider);
-        elements.heightValue.textContent = String(heightCm);
         elements.weightValue.textContent = String(weightKg);
 
-        const heightM = heightCm / 100;
-        const bmi = weightKg / (heightM * heightM);
+        // BMI is descriptive only, never a switch between the two estimates.
+        const bmi = tenths * 1000 / (heightCm * heightCm);
         const ibw = currentGender === 'male'
           ? 50 + 0.91 * (heightCm - 152.4)
           : 45.5 + 0.91 * (heightCm - 152.4);
         const abw = ibw + 0.4 * (weightKg - ibw);
 
-        const loadMgRaw = weightKg * 2.5;
-        const loadMg = roundToPracticalDose(loadMgRaw);
-        const loadVial = loadMg / MG_PER_VIAL;
-        const loadKu = loadMg * KU_PER_MG;
+        const loadMgRaw = tenths * LOAD_MG_PER_KG / 10;
+        // Use the uncapped weight for BMI, AdjBW and the label checks. Only the dose is capped.
+        const loadMg = roundToPracticalDose(Math.min(loadMgRaw, MAX_LOAD_MG));
 
-        const useAbw = bmi >= 30;
-        const maintDoseWeight = useAbw ? abw : weightKg;
-        const maintMgRaw = maintDoseWeight * 1.5;
-        const maintMgRounded = roundToPracticalDose(maintMgRaw);
-        const isMaintCapped = maintMgRaw > MAX_MAINT_MG || maintMgRounded > MAX_MAINT_MG;
-        const maintMg = Math.min(maintMgRounded, MAX_MAINT_MG);
-        const maintVial = maintMg / MG_PER_VIAL;
-        const maintKu = maintMg * KU_PER_MG;
+        // Label limit always uses TBW, even when the maintenance target uses AdjBW.
+        // Bound the number of whole 5 mg steps, never round the limit upwards.
+        const labelMaxDay = tenths * LABEL_MAX_UNITS_KG_DAY / (10 * UNITS_PER_MG);
+        const labelMinDay = tenths * LABEL_MIN_UNITS_KG_DAY / (10 * UNITS_PER_MG);
+        const labelMaxDose = labelMaxDay / DAILY_MAINT_DOSES;
+        const maxSteps = Math.floor(Math.min(labelMaxDose, MAX_MAINT_MG) / PRACTICAL_DOSE_STEP_MG);
+        const maxPracticalMaintMg = maxSteps * PRACTICAL_DOSE_STEP_MG;
+        // Both estimates use the same cap and the same TBW-based label range.
+        function estimateMaintenance(kg) {
+          const target = kg * MAINT_MG_PER_KG;
+          const nearest = roundToPracticalDose(target);
+          const dose = Math.min(nearest, maxPracticalMaintMg);
+          return { target, nearest, dose, daily: dose * DAILY_MAINT_DOSES, firstDay: loadMg + dose };
+        }
+        const tbw = estimateMaintenance(weightKg);
+        const adj = estimateMaintenance(abw);
+        const gap = Math.abs(tbw.dose - adj.dose);
 
-        elements.tbw.textContent = `${weightKg} kg`;
         elements.ibw.textContent = `${ibw.toFixed(1)} kg`;
         elements.abw.textContent = `${abw.toFixed(1)} kg`;
+        elements.doseWeightNote.textContent = `BMI ${bmi.toFixed(2)} kg/m²，僅供參考，不切換計算體重。`;
+        elements.firstDay.textContent = firstDaySummary(tbw.firstDay, adj.firstDay, labelMaxDay);
 
-        elements.doseWeightNote.innerHTML = useAbw
-          ? `Maintenance 使用 ABW <strong>${abw.toFixed(1)} kg</strong>（BMI ${bmi.toFixed(1)} ≥ 30）`
-          : `Maintenance 使用 TBW <strong>${weightKg} kg</strong>（BMI ${bmi.toFixed(1)} &lt; 30）`;
+        showDose(loadMg, elements.loadMg, elements.loadKu, elements.loadVial);
+        const loadDelta = (loadMg * 10 - tenths * LOAD_MG_PER_KG) / 10;
+        const loadCapped = loadMgRaw > MAX_LOAD_MG;
+        const loadRounding = loadCapped ? `依工具上限調降至 ${MAX_LOAD_MG} mg`
+          : loadDelta === 0 ? '已是 5 mg 倍數'
+          : `取整至 5 mg 的倍數後${loadDelta > 0 ? '多' : '少'} ${Math.abs(loadDelta)} mg`;
+        elements.loadDetail.textContent =
+          `原始值 ${loadMgRaw} mg（TBW ${weightKg} kg），${loadRounding}，即 ${(loadMg / weightKg).toFixed(3)} mg/kg。`;
+        const loadWarnings = [];
+        if (loadCapped) {
+          loadWarnings.push('套用上限後低於 2.0 mg/kg。單次超過 200 mg 的經驗有限，請個別覆核。');
+        } else if (loadMg === MAX_LOAD_MG) {
+          loadWarnings.push(`已達負荷量上限 ${MAX_LOAD_MG} mg，請覆核。`);
+        } else if (loadDelta < 0) {
+          loadWarnings.push('取整後略低於 2.0 mg/kg，請確認。');
+        }
+        elements.loadWarning.textContent = loadWarnings.join(' ');
+        elements.loadWarning.hidden = loadWarnings.length === 0;
 
+        showDose(tbw.dose, elements.maintMg, elements.maintKu, elements.maintVial);
+        showDose(adj.dose, elements.adjMg, elements.adjKu, elements.adjVial);
+        elements.comparison.hidden = false;
+        elements.comparison.classList.toggle('is-highlighted', gap >= HIGHLIGHT_GAP_MG);
+        elements.maintComparison.textContent = gap === 0
+          ? '套用上限與取整後，兩種試算的每次劑量相同。'
+          : `每次相差 ${gap} mg，每日相差 ${gap * DAILY_MAINT_DOSES} mg。`;
+        elements.clinicalReview.hidden = gap < HIGHLIGHT_GAP_MG;
+        elements.maintDetail.textContent =
+          `取整及套用上限前，每次目標為 TBW ${decimal(tbw.target)} mg、AdjBW ${decimal(adj.target)} mg。兩種試算請勿相加。`;
+
+        function dailySummary(result) {
+          return `${result.daily} mg（${formatWholeNumber(result.daily * KU_PER_MG)} KU），即 ${(result.daily / weightKg).toFixed(3)} mg/kg/day（TBW）`;
+        }
+        elements.maintDaily.textContent =
+          `${gap ? 'TBW' : '兩者'} 每日維持量 ${dailySummary(tbw)}`;
+        elements.adjDaily.hidden = gap === 0;
+        elements.adjDaily.textContent = gap ? `AdjBW 每日維持量 ${dailySummary(adj)}` : '';
+        elements.maintLimit.textContent =
+          `仿單每日範圍 ${labelMinDay}–${labelMaxDay} mg（TBW）。每日上限平分兩次為 ${labelMaxDose} mg/次，工具另限每次最多 ${MAX_MAINT_MG} mg。`;
+
+        // Name the affected estimate for every alert, including warnings confined to AdjBW.
         const alerts = [];
-        if (useAbw) {
-          alerts.push(`<strong>BMI ≥ 30（${bmi.toFixed(1)}）：</strong>維持劑量已自動改用 ABW（${abw.toFixed(1)} kg）計算。`);
+        function affectedEstimates(test) {
+          const appliesToTbw = test(tbw);
+          const appliesToAdj = test(adj);
+          return appliesToTbw && appliesToAdj ? 'TBW 與 AdjBW' : appliesToTbw ? 'TBW' : appliesToAdj ? 'AdjBW' : '';
         }
-        if (isMaintCapped) {
-          alerts.push(`<strong>達最大劑量上限：</strong>維持劑量計算值為 ${maintMgRaw.toFixed(1)} mg，建議給藥量已限制為 125 mg（2.5 vial）q12h。`);
+        const limited = affectedEstimates(result => result.nearest > labelMaxDose && labelMaxDose < MAX_MAINT_MG);
+        if (limited) {
+          alerts.push(`${limited} 試算若直接四捨五入會超過仿單每日上限的一半，已限制為 ${maxPracticalMaintMg} mg/次。`);
         }
-
-        if (alerts.length > 0) {
-          elements.alertBox.innerHTML = alerts.join('<br>');
-          elements.alertBox.classList.add('is-visible');
-        } else {
-          elements.alertBox.replaceChildren();
-          elements.alertBox.classList.remove('is-visible');
+        const capped = affectedEstimates(result => result.dose === MAX_MAINT_MG);
+        if (capped) {
+          alerts.push(`${capped} 試算已達維持量上限 ${MAX_MAINT_MG} mg/次，請覆核。`);
         }
-
-        elements.loadVial.textContent = loadVial.toFixed(1);
-        elements.loadMg.textContent = `${formatWholeNumber(loadMg)} mg`;
-        elements.loadKu.textContent = `${formatWholeNumber(loadKu)} KU`;
-        elements.loadDetail.textContent = `計算值 ${loadMgRaw.toFixed(1)} mg → 建議給藥量 ${formatWholeNumber(loadMg)} mg（四捨五入至 5 mg / 50 KU / 0.1 vial）`;
-
-        elements.maintVial.textContent = maintVial.toFixed(1);
-        elements.maintMg.textContent = `${formatWholeNumber(maintMg)} mg`;
-        elements.maintKu.textContent = `${formatWholeNumber(maintKu)} KU`;
-        elements.maintDetail.textContent = `計算值 ${maintMgRaw.toFixed(1)} mg → 建議給藥量 ${formatWholeNumber(maintMg)} mg q12h（四捨五入至 5 mg / 50 KU / 0.1 vial${isMaintCapped ? '，並套用 125 mg 上限' : ''}）`;
+        const belowRange = affectedEstimates(result => result.daily < labelMinDay);
+        if (belowRange) {
+          alerts.push(`${belowRange} 每日維持量低於仿單下限 ${labelMinDay} mg（15,000 units/kg/day），請感染科醫師與藥師覆核。`);
+        }
+        elements.alertBox.textContent = alerts.join('\n');
+        elements.alertBox.classList.toggle('is-visible', alerts.length > 0);
+        elements.alertBox.classList.toggle('is-critical', Boolean(belowRange));
       }
 
       elements.maleButton.addEventListener('click', () => setGender('male'));
       elements.femaleButton.addEventListener('click', () => setGender('female'));
       elements.heightSlider.addEventListener('input', updateCalculations, { passive: true });
-      elements.weightSlider.addEventListener('input', updateCalculations, { passive: true });
       elements.heightSlider.addEventListener('change', updateCalculations);
-      elements.weightSlider.addEventListener('change', updateCalculations);
+      for (const control of [elements.weightInput, elements.weightSlider]) {
+        control.addEventListener('input', syncWeight);
+        control.addEventListener('change', syncWeight);
+      }
 
       document.documentElement.dataset.appVersion = APP_VERSION;
       updateCalculations();
